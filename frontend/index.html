@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Análisis de Conformidad Laboral</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>📊 Dashboard Análisis de Conformidad Laboral</h1>
+            <p>Modelo de Predicción con Random Forest</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Cargando datos...</p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="dashboard" class="dashboard" style="display: none;">
+            
+            <!-- Row 1: EDA & Metrics -->
+            <div class="grid-row">
+                <div class="card eda-card">
+                    <h2>📈 Datos Exploratorios</h2>
+                    <div class="eda-stats">
+                        <div class="stat">
+                            <span class="label">Total de Registros</span>
+                            <span id="eda-rows" class="value">--</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Columnas</span>
+                            <span id="eda-cols" class="value">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card metrics-card">
+                    <h2>🎯 Métricas del Modelo</h2>
+                    <div class="metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Precisión</span>
+                            <div class="metric-bar">
+                                <div id="metric-precision" class="metric-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="metric-precision-value" class="metric-value">0%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Recall</span>
+                            <div class="metric-bar">
+                                <div id="metric-recall" class="metric-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="metric-recall-value" class="metric-value">0%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Accuracy</span>
+                            <div class="metric-bar">
+                                <div id="metric-accuracy" class="metric-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="metric-accuracy-value" class="metric-value">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Histogram -->
+            <div class="grid-row">
+                <div class="card full-width">
+                    <h2>💰 Distribución de Salarios (USD)</h2>
+                    <canvas id="histogramChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Row 3: Prediction Form -->
+            <div class="grid-row">
+                <div class="card form-card">
+                    <h2>🔮 Predictor de Conformidad</h2>
+                    <form id="predictionForm" class="prediction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edad">Edad</label>
+                                <input type="number" id="edad" name="edad" placeholder="30" value="30" min="18" max="80">
+                            </div>
+                            <div class="form-group">
+                                <label for="sueldo">Salario (ARS)</label>
+                                <input type="number" id="sueldo" name="sueldo" placeholder="500000" value="500000" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="experiencia">Años de Experiencia</label>
+                                <input type="number" id="experiencia" name="experiencia" placeholder="5" value="5" min="0" max="60">
+                            </div>
+                            <div class="form-group">
+                                <label for="antiguedad">Antigüedad en Empresa (años)</label>
+                                <input type="number" id="antiguedad" name="antiguedad" placeholder="2" value="2" min="0" max="50">
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="estudios">Nivel de Estudios</label>
+                                <select id="estudios" name="estudios">
+                                    <option value="Desconocido">Seleccionar...</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-predict">🎯 Predecir Conformidad</button>
+                    </form>
+
+                    <!-- Prediction Result -->
+                    <div id="predictionResult" style="display: none;" class="prediction-result">
+                        <h3>Resultado de Predicción</h3>
+                        <canvas id="probabilityChart" style="max-height: 300px;"></canvas>
+                        <div id="predictionText" class="prediction-text"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Data Science Project | Random Forest Classification | Argentina 2024</p>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>
